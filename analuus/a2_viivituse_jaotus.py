@@ -9,7 +9,7 @@ Viis osa, ms:
   silumine             - nihe silla silumata nurgast Isaac Simi sihtnurgani miinus töötlus arvutis;
   liigese reageerimine - nihe sihtnurgast liigese tegeliku nurgani.
 Nihe leitakse ristkorrelatsiooniga (Pearsoni korrelatsioon 2 ms sammuga, täpsustus paraboolilt).
-Andmed: logs_f1/runs/*.parquet (sild) ja logs_f1/sim_trace_*.csv (Isaac Sim, iga füüsikasamm).
+Andmed: viivituse_jaotus/sild/*.parquet (sild) ja viivituse_jaotus/isaac_sim/sim_trace_*.csv.gz (Isaac Sim, iga füüsikasamm).
 Väljund: valjund/a2_viivituse_jaotus.xlsx
 """
 import numpy as np
@@ -18,8 +18,8 @@ from scipy.stats import kruskal
 
 from yhine import ANDMED, KANAL, TINGIMUS, jarjesta, leia, nimest, paarid, salvesta
 
-KATSED = ANDMED / "logs_f1" / "runs"
-JALJED = sorted((ANDMED / "logs_f1").glob("sim_trace_*.csv"))  # kõik Isaac Simi logifailid; katse leitakse aja järgi
+KATSED = ANDMED / "viivituse_jaotus" / "sild"
+JALJED = sorted((ANDMED / "viivituse_jaotus" / "isaac_sim").glob("sim_trace_*.csv.gz"))  # Isaac Simi logifailid (pakitud); katse leitakse aja järgi
 SAMM_S = 0.002       # ristkorrelatsiooni ajasamm
 MAX_NIHE_S = 1.0     # suurim otsitav nihe
 

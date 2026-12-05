@@ -32,6 +32,10 @@ andur 1, andur 2 --(ESP-NOW / UDP / TCP / MQTT)--> sild --> live_state.json --> 
 | `tools/parquet_to_replayfile.py` | Salvestatud liigutusest taasesituse failide koostamine (20 ms samm) | 3.2 |
 | `tools/replay_both.py` | Sama käsu saatmine mõlemale andurile (nt `replay on`, `ch 2`) | 4.2 |
 | `andmed/proov_1.parquet` | Taasesituseks salvestatud südamekujuline liigutus | 3.2 |
+| `andmed/side_tasand/` | Side tasandi katsed: 5 sidearhitektuuri × 5 kordust, puhas ja koormatud tingimus | 5.1, lisa 3 |
+| `andmed/viivituse_jaotus/` | Viivituse jaotuse katsed: silla logid ja Isaac Simi logid | 5.2, lisa 4 |
+| `andmed/tugev_koormus/` | Katsed umbes 40 Mbit/s taustakoormusega | 5.3, lisa 3 |
+| `andmed/katkestused/` | Side katkemise katsed ja ohutuskihi sündmuste logi | 5.3, lisa 5 |
 | `analuus/` | Tulemuste analüüs: tabelid ja joonised | 5, lisad 3-5 |
 | `mosquitto_bomsh.conf` | Mosquitto vahendusserveri seadistus (port 1883) | 2.4 |
 
@@ -83,10 +87,8 @@ Script Editoris. Faili alguses tuleb `BOMSH_DIR` seada kaustale, kuhu sild kirju
 
 ```
 pip install -r analuus/requirements.txt
-set BOMSH_ANDMED=<katsete logide kaust>
 python analuus/kaivita_koik.py
 ```
 
-Tulemused tekivad kausta `analuus/valjund/`. Katsete logid (kaustad `logs/`, `logs_f1/`,
-`logs_heavy/`, `logs_rq3/` ja `safety_events.jsonl`) ei ole mahu tõttu hoidlas; need on
-autorilt saadaval.
+Skriptid loevad katsete logisid kaustast `andmed/` ja koostavad lõputöö tabelid 5.1-5.5,
+lisade tabelid ning joonised 5.1 ja 5.2 kausta `analuus/valjund/`.

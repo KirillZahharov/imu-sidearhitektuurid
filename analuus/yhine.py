@@ -2,8 +2,7 @@
 """Ühised funktsioonid: andmete asukoht, logifailide lugemine, paketipaarid ja andmete vanus.
 
 Skriptid ainult loevad logifaile ega muuda neid.
-Andmekausta asukoha saab anda keskkonnamuutujaga BOMSH_ANDMED, vaikimisi on see
-analuus-kaustast üks tase kõrgemal.
+Andmed on hoidla kaustas andmed/; teise asukoha saab anda keskkonnamuutujaga BOMSH_ANDMED.
 """
 from __future__ import annotations
 
@@ -20,7 +19,7 @@ try:
 except Exception:
     pass
 
-ANDMED = Path(os.environ.get("BOMSH_ANDMED", Path(__file__).resolve().parents[1]))
+ANDMED = Path(os.environ.get("BOMSH_ANDMED", Path(__file__).resolve().parents[1] / "andmed"))
 VALJUND = Path(__file__).resolve().parent / "valjund"
 
 # Failinimi: <aeg>_ch<kanal>_d1m_<clean|loaded>_r<kordus>.parquet
@@ -39,10 +38,9 @@ def nimest(path: Path) -> tuple[int, str, int]:
 
 
 def side_tasandi_failid() -> list[Path]:
-    """Side tasandi seeria 50 katset: puhas tingimus kaustas 'logs/valid test 1 delta',
-    koormatud tingimus kaustas 'logs'."""
-    puhas = sorted((ANDMED / "logs" / "valid test 1 delta").glob("*_d1m_clean_r*.parquet"))
-    koormatud = sorted((ANDMED / "logs").glob("*_d1m_loaded_r*.parquet"))
+    """Side tasandi seeria 50 katset (kaustad side_tasand/puhas ja side_tasand/koormatud)."""
+    puhas = sorted((ANDMED / "side_tasand" / "puhas").glob("*_d1m_clean_r*.parquet"))
+    koormatud = sorted((ANDMED / "side_tasand" / "koormatud").glob("*_d1m_loaded_r*.parquet"))
     return puhas + koormatud
 
 

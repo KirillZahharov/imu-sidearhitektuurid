@@ -2,9 +2,9 @@
 """Käitumine side halvenemisel ja katkemisel (alapeatükk 5.3):
 tabelid 5.4 ja 5.5 ning lisa 3 tabel L3.3 ja lisa 5 tabel L5.1.
 
-1. Tugevam taustakoormus (umbes 40 Mbit/s, logs_heavy): lisaviivitus, saatmissagedus ja andmete vanus.
+1. Tugevam taustakoormus (umbes 40 Mbit/s, andmed/tugev_koormus): lisaviivitus, saatmissagedus ja andmete vanus.
    Saatmissagedus = USB-koopiate arv sekundis, s.t mitu paketti andur tegelikult saatis.
-2. Side katkemine (logs_rq3 ja safety_events.jsonl, sama arvuti kell):
+2. Side katkemine (andmed/katkestused, sama arvuti kell):
      peatumisaeg = ohutuspeatusse sisenemine - viimane pakett enne katkestust;
      jätkamisaeg = ohutuspeatusest väljumine - esimene pakett pärast katkestust.
    Arvesse lähevad ainult vähemalt 0,5 s pikkused katkestused andmevoos. Ohutuspeatuse sündmused,
@@ -32,7 +32,7 @@ KATKESTUSE_KATSED = [
 
 # ---------------------------------------------------------------- 1. tugevam taustakoormus
 read = []
-for f in sorted((ANDMED / "logs_heavy").glob("*.parquet")):
+for f in sorted((ANDMED / "tugev_koormus").glob("*.parquet")):
     ch, _, kordus = nimest(f)
     p = paarid(f)
     d = p["delta_ms"]
@@ -51,13 +51,13 @@ T54 = (L33.groupby("Sidearhitektuur", sort=False)
 print("Tabel 5.4\n", T54.round(1).to_string(index=False))
 
 # ---------------------------------------------------------------- 2. side katkemine
-with open(ANDMED / "safety_events.jsonl", encoding="utf-8") as fh:
+with open(ANDMED / "katkestused" / "safety_events.jsonl", encoding="utf-8") as fh:
     S = pd.DataFrame([json.loads(r) for r in fh if r.strip()])
 
 read, valed = [], 0
 for nimi in KATKESTUSE_KATSED:
     ch, _, _ = nimest(nimi)
-    df = pd.read_parquet(ANDMED / "logs_rq3" / nimi)
+    df = pd.read_parquet(ANDMED / "katkestused" / nimi)
     t = df[df["source"] == "radio"].sort_values("t_pc_recv_ns")["t_pc_recv_ns"].to_numpy(dtype=np.int64)
     s = S[(S["t_wall_ns"] >= t[0]) & (S["t_wall_ns"] <= t[-1] + 5_000_000_000)]
     sisse = s[s["event"] == "safe_stop_enter"]["t_wall_ns"].to_numpy()
